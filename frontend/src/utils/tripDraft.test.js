@@ -43,6 +43,15 @@ describe('trip draft', () => {
     expect(readTripDraft()).toBeNull()
   })
 
+  it('rejects arrays as drafts and avoids coercing invalid budgets to numbers', () => {
+    localStorage.setItem(TRIP_DRAFT_KEY, '[]')
+    expect(readTripDraft()).toBeNull()
+    for (const value of ['  ', false, true, [], [25], {}]) {
+      expect(sanitizeTripDraft({ totalBudget: value }).totalBudget).toBe('')
+    }
+    expect(sanitizeTripDraft({ totalBudget: 0 }).totalBudget).toBe('0')
+  })
+
   it('remembers that plan steps were seen', () => {
     expect(planStepsSeen()).toBe(false)
     markPlanStepsSeen()

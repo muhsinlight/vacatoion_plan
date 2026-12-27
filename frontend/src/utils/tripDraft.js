@@ -31,7 +31,7 @@ function asText(value) {
 }
 
 function asMoney(value) {
-  if (value === '' || value == null) {
+  if (typeof value !== 'number' && (typeof value !== 'string' || !value.trim())) {
     return ''
   }
   const number = Number(value)
@@ -74,7 +74,7 @@ export function readTripDraft() {
       return null
     }
     const parsed = JSON.parse(raw)
-    if (!parsed || typeof parsed !== 'object') {
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
       return null
     }
     return sanitizeTripDraft(parsed)
