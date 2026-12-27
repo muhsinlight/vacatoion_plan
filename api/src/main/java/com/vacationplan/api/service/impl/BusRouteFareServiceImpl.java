@@ -81,7 +81,7 @@ public class BusRouteFareServiceImpl implements BusRouteFareService {
 		Optional<RouteQuote> outbound = pick(quotes, origin, dest, BusFareMath.weekBucket(outboundDay));
 		Optional<RouteQuote> inbound = pick(quotes, dest, origin, BusFareMath.weekBucket(inboundDay));
 		List<String> scrapeErrors = List.of();
-		LocalDate today = LocalDate.now(ZoneId.of("Europe/Istanbul"));
+		LocalDate today = LocalDate.now(clock.withZone(ZoneId.of("Europe/Istanbul")));
 		boolean allowLive = !outboundDay.isBefore(today) && !inboundDay.isBefore(today);
 		if (allowLive && (!isFresh(outbound) || !isFresh(inbound))) {
 			scrapeErrors = requestLiveFares(origin, dest, outboundDay, inboundDay, outbound, inbound);
